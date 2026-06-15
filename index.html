@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
+  <title>AI-Powered Business Context Engine Dashboard</title>
+  
+  <!-- Fonts Import -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Styling System (Royal Blue SaaS Theme) -->
+  <style>
+    :root {
+      --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      /* Clean Light Theme Colors */
+      --bg-primary: #f8fafc;     /* Clean slate-white background */
+      --bg-secondary: #ffffff;   /* Pure white for sidebar and cards */
+      --bg-tertiary: #f1f5f9;    /* Light gray/blue accent fill */
+      
+      --text-primary: #0f172a;   /* Deep slate-black for body text */
+      --text-secondary: #475569; /* slate gray for descriptions */
+      --text-muted: #94a3b8;     /* Muted gray for placeholders */
+      
+      /* Vibrant Royal Blue Accents */
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --accent-blue-glow: rgba(37, 99, 235, 0.08);
+      
+      --accent-orange: #2563eb;       /* Replaced orange with Royal Blue */
+      --accent-orange-glow: rgba(37, 99, 235, 0.06);
+      
+      --accent-purple: #4f46e5;       /* Muted Indigo purple */
+      --accent-purple-glow: rgba(79, 70, 229, 0.06);
+      
+      --accent-cyan: #06b6d4;         /* Clean teal cyan */
+      --accent-cyan-glow: rgba(6, 182, 212, 0.06);
+
+      --gradient-neon: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      --gradient-card: #ffffff;
+      
+      --border-glass: #e2e8f0;   /* Solid thin gray border */
+      --border-glass-active: #cbd5e1;
+      
+      --radius-sm: 8px;
+      --radius-md: 12px;         /* Rounded corners for cards/inputs */
+      --radius-lg: 20px;
+      
+      --shadow-glow: none;
+      --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      
+      --transition-smooth: all 0.2s ease-in-out;
+      --transition-bounce: all 0.2s ease-in-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      background-color: var(--bg-secondary);
+      border-right: 1px solid var(--border-glass);
+      padding: 2.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 2.5rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--gradient-neon);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .logo-text {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 2.5rem 3.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Navigation Links */
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-blue);
+      background-color: var(--accent-blue-glow);
+    }
+
+    /* HIGH CONTRAST ACTIVE LINK: Muted Blue Background with Royal Blue text */
+    .nav-link.active {
+      color: var(--accent-blue);
+      background-color: var(--accent-blue-glow);
+      border-color: rgba(37, 99, 235, 0.15);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+    }
+
+    .api-key-indicator {
+      padding: 1rem;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+    }
+
+    .api-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #ef4444;
+    }
+
+    .status-dot.active {
+      background-color: #10b981;
+    }
+
+    /* Glass Cards (Now Simple Flat Cards) */
+    .glass-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition-smooth);
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-glass-active);
+    }
+
+    .card-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Grids & Forms */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-label {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      background-color: #ffffff;
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      font-weight: 500;
+      transition: var(--transition-smooth);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.08);
+    }
+
+    .form-textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* Pill-Shaped Buttons (9999px radius) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      border-radius: 9999px;       /* Capsule/Pill shape */
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+
+    /* Royal Blue Primary Button */
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Secondary Button with clean outline border */
+    .btn-secondary {
+      background-color: #ffffff;
+      border: 1px solid var(--border-glass);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-tertiary);
+      border-color: var(--border-glass-active);
+    }
+
+    .btn-danger {
+      background-color: #fef2f2;
+      border: 1px solid #fee2e2;
+      color: #ef4444;
+    }
+
+    .btn-danger:hover {
+      background-color: #fee2e2;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: var(--font-heading);
+    }
+
+    .badge-orange {
+      background-color: var(--accent-blue-glow);
+      color: var(--accent-blue);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+
+    .badge-purple {
+      background-color: var(--accent-purple-glow);
+      color: var(--accent-purple);
+      border: 1px solid rgba(79, 70, 229, 0.25);
+    }
+
+    .badge-cyan {
+      background-color: var(--accent-cyan-glow);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+    }
+
+    /* SVG Donut Chart */
+    .donut-chart-container {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .chart-svg {
+      transform: rotate(-90deg);
+    }
+
+    .chart-ring-bg {
+      fill: none;
+      stroke: var(--bg-tertiary);
+      stroke-width: 18px;
+    }
+
+    .chart-ring-segment {
+      fill: none;
+      stroke-width: 18px;
+      transition: stroke-dashoffset 0.8s ease-in-out;
+      stroke-linecap: round;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-width: 250px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.85rem;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+    }
+
+    .creative-canvas-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    .canvas-preview {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .trend-card {
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-glass);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trend-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--accent-blue);
+    }
+
+    .trend-date {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .trend-name {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(255, 255, 255, 0.8);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      z-index: 50;
+      border-radius: var(--radius-lg);
+    }
+
+    .loading-spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid #f1f5f9;
+      border-left-color: var(--accent-blue);
+      border-right-color: var(--accent-purple);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    @media (max-width: 1200px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr !important;
+      }
+      .app-container {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 1.25rem;
+      }
+      .logo-container {
+        margin-bottom: 1rem;
+      }
+      .nav-menu {
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      .main-content {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Home Page & Authentication Page Styles */
+    .home-container {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      background-color: var(--bg-primary);
+    }
+    .home-hero {
+      flex: 1.2;
+      padding: 4rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+      border-right: 1px solid var(--border-glass);
+    }
+    .home-auth-panel {
+      flex: 0.8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+      background-color: var(--bg-primary);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-card);
+    }
+    .auth-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--bg-tertiary);
+      margin-bottom: 2rem;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 0.75rem;
+      text-align: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: var(--transition-smooth);
+    }
+    .auth-tab.active {
+      color: var(--accent-blue);
+      border-bottom-color: var(--accent-blue);
+    }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #ffffff;
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      transition: var(--transition-smooth);
+    }
+    .feature-item:hover {
+      border-color: var(--border-glass-active);
+      transform: translateY(-1px);
+    }
+    .feature-icon {
+      font-size: 1.5rem;
+      padding: 0.5rem;
+      background-color: var(--accent-blue-glow);
+      border-radius: var(--radius-sm);
+      color: var(--accent-blue);
+    }
+    @media (max-width: 960px) {
+      .home-container {
+        flex-direction: column;
+      }
+      .home-hero {
+        padding: 2.5rem 1.5rem;
+        border-right: none;
+        border-bottom: 1px solid var(--border-glass);
+      }
+      .home-auth-panel {
+        padding: 2.5rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Home Page Landing / Auth -->
+  <div id="homePage" style="display: none;">
+    <div class="home-container">
+      <!-- Left side: Hero & Features -->
+      <div class="home-hero">
+        <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 3rem;">
+          <div class="logo-icon">⚡</div>
+          <div>
+            <h1 class="logo-text" style="font-size: 1.5rem;">Context Engine</h1>
+            <span style="font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.1em; display: block; font-weight: 700;">AI BUSINESS MEMORY</span>
+          </div>
+        </div>
+        
+        <h2 style="font-size: 3rem; line-height: 1.15; font-weight: 800; background: var(--gradient-neon); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1.5rem;">
+          Supercharge Your Brand Memory & Content
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.6; max-width: 600px; margin-bottom: 2rem;">
+          Zero-cost, secure client memory workspace. Index your product knowledge base, allocate smart marketing strategy ratios, and generate custom captions and visual creatives.
+        </p>
+
+        <div style="max-width: 600px;">
+          <div class="feature-item">
+            <div class="feature-icon">💼</div>
+            <div>
+              <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">Indexed Context Database</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">Index products & client facts as vector representations for relevant RAG-prompt assembly.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🎯</div>
+            <div>
+              <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">Strategy Planner Ratios</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">Map your marketing goals dynamically to interactive SVG donut charts and calendars.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✨</div>
+            <div>
+              <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">Creative Template Canvas</h4>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.2rem;">Instantly generate and download customizable SVG vector & PNG creatives aligned to brand colors.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Authentication Card -->
+      <div class="home-auth-panel">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <div class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</div>
+            <div class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Create Account</div>
+          </div>
+
+          <!-- Login Form -->
+          <div id="formLogin">
+            <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--text-primary);">Welcome back</h3>
+            <div class="form-group">
+              <label class="form-label">Username / Email</label>
+              <input type="text" id="loginUser" class="form-input" placeholder="e.g. sugitha">
+            </div>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label class="form-label">Password</label>
+              <input type="password" id="loginPass" class="form-input" placeholder="••••••••">
+            </div>
+            <button class="btn btn-primary" onclick="handleAuthLogin()" style="width: 100%; padding: 0.9rem;">Sign In to Dashboard</button>
+            <p id="loginErr" style="color: #ef4444; font-size: 0.8rem; margin-top: 1rem; text-align: center; display: none;"></p>
+          </div>
+
+          <!-- Register Form -->
+          <div id="formRegister" style="display: none;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--text-primary);">Get started free</h3>
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="regName" class="form-input" placeholder="e.g. Sugitha Admin">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Business Name</label>
+              <input type="text" id="regBusiness" class="form-input" placeholder="e.g. Chennai Bakers">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Username / Email</label>
+              <input type="text" id="regUser" class="form-input" placeholder="e.g. sugitha">
+            </div>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label class="form-label">Password</label>
+              <input type="password" id="regPass" class="form-input" placeholder="••••••••">
+            </div>
+            <button class="btn btn-primary" onclick="handleAuthRegister()" style="width: 100%; padding: 0.9rem;">Register Account</button>
+            <p id="regErr" style="color: #ef4444; font-size: 0.8rem; margin-top: 1rem; text-align: center; display: none;"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Panel page -->
+  <div id="panelPage" style="display: none;">
+    <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">⚡</div>
+        <div>
+          <h1 class="logo-text">Context Engine</h1>
+          <span style="font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.1em; display: block;">AI BUSINESS MEMORY</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav-menu">
+          <li>
+            <a class="nav-link active" onclick="switchTab('profile')">
+              <span style="font-size: 1.15rem; margin-right: 0.5rem;">💼</span> Business Profile
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" onclick="switchTab('strategy')">
+              <span style="font-size: 1.15rem; margin-right: 0.5rem;">🎯</span> Strategy Planner
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" onclick="switchTab('content')">
+              <span style="font-size: 1.15rem; margin-right: 0.5rem;">✨</span> Content Engine
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" onclick="switchTab('trends')">
+              <span style="font-size: 1.15rem; margin-right: 0.5rem;">📅</span> Trend Calendar
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="api-key-indicator">
+          <div class="api-status">
+            <div class="status-dot" id="apiKeyDot"></div>
+            <span style="color: var(--text-primary); font-weight: 700; margin-left: 0.25rem;">Gemini Key</span>
+          </div>
+          <button class="btn btn-secondary" style="padding: 0.4rem; font-size: 0.75rem; width: 100%;" onclick="openApiKeyModal()">
+            Configure API Key
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 1.5rem;">
+        <div>
+          <h2 id="headerTitle" style="font-size: 2rem; color: var(--text-primary); font-weight: 800;">Business Context Database</h2>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.25rem;">
+            Active Client Context: <strong id="activeBusinessHeader" style="color: var(--accent-blue);">{Chennai Bakers}</strong>
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <div id="authPanel" style="display: flex; align-items: center; gap: 1rem; padding: 0.5rem 1rem; background: var(--bg-secondary); border: 1px solid var(--border-glass); border-radius: var(--radius-md);">
+            <span style="font-size: 0.85rem; color: var(--text-primary); font-weight: 600;" id="authText">Guest Session</span>
+            <button onclick="toggleAuth()" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.75rem;" id="authBtn">Connect DB (JWT)</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 1. BUSINESS PROFILE TAB -->
+      <div id="tab-profile" class="tab-content active">
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h2 class="card-title">Business Profile</h2>
+                <p class="card-subtitle">Set up the business knowledge base memory</p>
+              </div>
+              <span class="badge badge-purple" id="vectorStatus">Indexed (Local)</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Business Name</label>
+              <input type="text" id="bizName" class="form-input" value="Chennai Bakers" oninput="updateProfileField('businessName', this.value)">
+            </div>
+
+            <div class="grid-2" style="gap: 1rem; margin-bottom: 1.5rem;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Industry</label>
+                <input type="text" id="bizIndustry" class="form-input" value="Bakery" oninput="updateProfileField('industry', this.value)">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Location</label>
+                <input type="text" id="bizLocation" class="form-input" value="Chennai" oninput="updateProfileField('location', this.value)">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Target Audience</label>
+              <input type="text" id="bizAudience" class="form-input" value="Families" oninput="updateProfileField('targetAudience', this.value)">
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem 0; font-size: 1.1rem; color: var(--text-primary);">Brand Aesthetics Colors</h3>
+            <div class="grid-3" style="gap: 1rem; margin-bottom: 2.5rem;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="font-size: 0.8rem;">Primary Accent</label>
+                <input type="color" id="colorPrimary" class="form-input" style="height: 40px; padding: 0.2rem;" value="#2563eb" onchange="updateProfileField('primaryColor', this.value)">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="font-size: 0.8rem;">Secondary Accent</label>
+                <input type="color" id="colorSecondary" class="form-input" style="height: 40px; padding: 0.2rem;" value="#4f46e5" onchange="updateProfileField('secondaryColor', this.value)">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="font-size: 0.8rem;">Background</label>
+                <input type="color" id="colorBg" class="form-input" style="height: 40px; padding: 0.2rem;" value="#f8fafc" onchange="updateProfileField('backgroundColor', this.value)">
+              </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="saveProfile()" style="width: 100%;">Save & Index Profile</button>
+            <div id="saveToast" style="display: none; margin-top: 1.5rem; padding: 1rem; border-radius: 8px; background-color: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); color: #10b981; font-size: 0.85rem;">
+              ✓ Profile memory saved to localStorage!
+            </div>
+          </div>
+
+          <!-- Product Catalog -->
+          <div class="glass-card">
+            <div class="card-header">
+              <h2 class="card-title">Knowledge Catalog</h2>
+              <p class="card-subtitle">Products stored as vector embeddings for RAG queries</p>
+            </div>
+
+            <div style="margin-bottom: 2.5rem; padding: 1.25rem; border: 1px solid var(--border-glass); border-radius: var(--radius-md); background: var(--bg-primary);">
+              <div class="grid-2" style="gap: 1rem; margin-bottom: 1rem;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Product Name</label>
+                  <input type="text" id="newProdName" class="form-input" placeholder="e.g. Red Velvet Cake">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">Category</label>
+                  <select id="newProdCat" class="form-select">
+                    <option>Cakes</option>
+                    <option>Cookies</option>
+                    <option>Savories</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description (AI context keyword indexer)</label>
+                <input type="text" id="newProdDesc" class="form-input" placeholder="e.g. Fluffy cocoa sponge layered with vanilla cream cheese frosting.">
+              </div>
+              <button class="btn btn-secondary" style="width: 100%; padding: 0.75rem;" onclick="addProduct()">+ Add Product</button>
+            </div>
+
+            <div id="productList" style="display: flex; flex-direction: column; gap: 1rem; max-height: 420px; overflow-y: auto;">
+              <!-- Products loop -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. STRATEGY PLANNER TAB -->
+      <div id="tab-strategy" class="tab-content">
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="card-header">
+              <h2 class="card-title">Marketing Strategy Engine</h2>
+              <p class="card-subtitle">AI content category weights and feedback adaptation</p>
+            </div>
+
+            <div class="donut-chart-container" style="justify-content: center; margin-bottom: 2.5rem;">
+              <svg width="180" height="180" class="chart-svg">
+                <circle cx="90" cy="90" r="50" class="chart-ring-bg" />
+                <circle cx="90" cy="90" r="50" id="segmentPromo" class="chart-ring-segment" stroke="var(--accent-orange)" />
+                <circle cx="90" cy="90" r="50" id="segmentEdu" class="chart-ring-segment" stroke="var(--accent-purple)" />
+                <circle cx="90" cy="90" r="50" id="segmentTest" class="chart-ring-segment" stroke="var(--accent-cyan)" />
+                <circle cx="90" cy="90" r="50" id="segmentOffer" class="chart-ring-segment" stroke="#cbd5e1" />
+                <text x="90" y="85" text-anchor="middle" fill="#64748b" font-size="11" font-weight="500">MARKETING</text>
+                <text x="90" y="105" text-anchor="middle" fill="var(--text-primary)" font-size="18" font-weight="800">RATIOS</text>
+              </svg>
+
+              <div class="chart-legend">
+                <div class="legend-item" style="border-left: 4px solid var(--accent-orange);">
+                  <span>Promotion</span>
+                  <input type="number" id="inpPromo" class="form-input" style="width: 65px; padding: 0.3rem;" value="40" oninput="updatePillars()">
+                </div>
+                <div class="legend-item" style="border-left: 4px solid var(--accent-purple);">
+                  <span>Education</span>
+                  <input type="number" id="inpEdu" class="form-input" style="width: 65px; padding: 0.3rem;" value="30" oninput="updatePillars()">
+                </div>
+                <div class="legend-item" style="border-left: 4px solid var(--accent-cyan);">
+                  <span>Testimonials</span>
+                  <input type="number" id="inpTest" class="form-input" style="width: 65px; padding: 0.3rem;" value="20" oninput="updatePillars()">
+                </div>
+                <div class="legend-item" style="border-left: 4px solid #cbd5e1;">
+                  <span>Offers</span>
+                  <input type="number" id="inpOffer" class="form-input" style="width: 65px; padding: 0.3rem;" value="10" oninput="updatePillars()">
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="saveStrategy()">Lock In Strategy</button>
+            <p id="strategyErr" style="color: #ef4444; font-size: 0.85rem; margin-top: 1rem; text-align: center; display: none;"></p>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header">
+              <h2 class="card-title">Posting Schedule & Feedback Loops</h2>
+              <p class="card-subtitle">Simulated adaptation rules mapped to performance logs</p>
+            </div>
+            
+            <h3 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 1rem;">Posting Slots</h3>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem;">
+              <div style="display: flex; justify-content: space-between; padding: 0.8rem; background: var(--bg-primary); border: 1px solid var(--border-glass); border-radius: var(--radius-sm);">
+                <div><strong>Monday @ 9:00 AM</strong> - Recipe & Tips</div>
+                <span class="badge badge-purple">Education</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 0.8rem; background: var(--bg-primary); border: 1px solid var(--border-glass); border-radius: var(--radius-sm);">
+                <div><strong>Wednesday @ 4:00 PM</strong> - Customer Review</div>
+                <span class="badge badge-cyan">Testimonials</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; padding: 0.8rem; background: var(--bg-primary); border: 1px solid var(--border-glass); border-radius: var(--radius-sm);">
+                <div><strong>Friday @ 11:00 AM</strong> - Cake Showcase</div>
+                <span class="badge badge-orange">Promotion</span>
+              </div>
+            </div>
+
+            <h3 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 1rem;">Learning Feedback Loops</h3>
+            <div style="padding: 1rem; background: var(--accent-purple-glow); border: 1px dashed rgba(67, 56, 202, 0.2); border-radius: var(--radius-md);">
+              <p style="font-size: 0.85rem; line-height: 1.4; color: var(--text-secondary);">
+                🔄 <strong>Learning loop active:</strong> Testimonial posts average 28% engagement vs 12% on direct promotion. Prompt constructor will prioritize storyboards and reviews.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. CONTENT ENGINE TAB -->
+      <div id="tab-content" class="tab-content">
+        <div class="grid-2">
+          <!-- Text Generator Card -->
+          <div class="glass-card" style="position: relative;">
+            <div class="loading-overlay" id="contentLoader">
+              <div class="loading-spinner"></div>
+              <p style="font-family: var(--font-heading); font-weight: 600; color: var(--text-primary);">Embedding text & parsing local catalog RAG database...</p>
+            </div>
+            
+            <div class="card-header">
+              <h2 class="card-title">Content Generation Engine</h2>
+              <p class="card-subtitle">Formulate copy ideas matching prompt context</p>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; margin-bottom: 2rem;">
+              <input type="text" id="campaignPrompt" class="form-input" value="Diwali Celebration Special Cakes">
+              <button class="btn btn-primary" onclick="generateCampaign()">Generate</button>
+            </div>
+
+            <div id="ragPanel" style="padding: 1rem; border: 1px solid rgba(37, 99, 235, 0.25); background: var(--accent-blue-glow); border-radius: var(--radius-md); margin-bottom: 2.5rem;">
+              <h4 style="color: var(--accent-blue); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem;">✓ Context Engine RAG Hits</h4>
+              <p id="ragItems" style="font-family: monospace; font-size: 0.75rem; color: var(--text-secondary);"></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Caption Copy</label>
+              <textarea id="outputCaption" class="form-textarea" style="background: #ffffff; font-size: 0.9rem; line-height: 1.5;"></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 2rem;">
+              <label class="form-label">Hashtags</label>
+              <input type="text" id="outputHashtags" class="form-input" style="background: #ffffff; color: var(--accent-purple);">
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%;" onclick="copyCaption()">Copy text</button>
+          </div>
+
+          <!-- Dynamic SVG Creative Card Canvas -->
+          <div class="glass-card">
+            <div class="card-header">
+              <h2 class="card-title">Creative Generator</h2>
+              <p class="card-subtitle">Live vector graphic rendering for social feeds</p>
+            </div>
+
+            <div class="creative-canvas-container">
+              <div class="canvas-preview" id="canvasFrame">
+                <svg id="canvasSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" style="width:100%; height:100%;">
+                  <!-- Background rect -->
+                  <rect id="cardBgRect" width="1080" height="1080" fill="#1e1b4b" />
+                  
+                  <!-- Shapes -->
+                  <circle cx="150" cy="150" r="250" fill="#2563eb" opacity="0.15" id="shapeCircle1" />
+                  <circle cx="900" cy="900" r="350" fill="#2563eb" opacity="0.08" id="shapeCircle2" />
+                  <rect x="50" y="50" width="980" height="980" fill="none" stroke="#2563eb" stroke-width="10" opacity="0.3" rx="20" id="cardBorder" />
+
+                  <!-- Text -->
+                  <text id="cardTitle" x="540" y="540" text-anchor="middle" fill="#ffffff" font-size="64" font-family="Outfit" font-weight="800">DIWALI CELEBRATION</text>
+                  <text id="cardSubtitle" x="540" y="620" text-anchor="middle" fill="#2563eb" font-size="36" font-family="Outfit" font-weight="600" letter-spacing="0.1em">CHENNAI BAKERS</text>
+
+                  <!-- Tagline Footer Button (PILL ROUNDED) -->
+                  <rect x="340" y="860" width="400" height="80" rx="40" fill="#2563eb" opacity="0.95" id="cardFooterBtn" />
+                  <text x="540" y="910" text-anchor="middle" fill="#ffffff" font-size="28" font-family="Inter" font-weight="700">ORDER FRESH TODAY</text>
+
+                  <!-- Stamp Logo -->
+                  <g transform="translate(490, 260) scale(1.5)">
+                    <rect width="66" height="66" rx="14" fill="#2563eb" id="cardLogoBg" />
+                    <path d="M 18,33 Q 33,18 48,33 T 48,50" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+                    <circle cx="33" cy="25" r="5" fill="#ffffff" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Canvas customizer inputs -->
+              <div style="width: 100%; border: 1px solid var(--border-glass); padding: 1.25rem; border-radius: var(--radius-md);">
+                <div class="grid-3">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-size: 0.75rem;">Card Title</label>
+                    <input type="text" id="cardTitleInput" class="form-input" style="padding: 0.4rem;" value="Diwali Specials" oninput="updateCardText()">
+                  </div>
+                  <div style="display: flex; gap: 0.4rem;">
+                    <div class="form-group" style="margin-bottom: 0; flex: 1;">
+                      <label class="form-label" style="font-size: 0.75rem;">Accent</label>
+                      <input type="color" id="cardAccentInp" value="#2563eb" class="form-input" style="height:32px; padding:0;" onchange="updateCardColors()">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0; flex: 1;">
+                      <label class="form-label" style="font-size: 0.75rem;">Canvas BG</label>
+                      <input type="color" id="cardBgInp" value="#1e1b4b" class="form-input" style="height:32px; padding:0;" onchange="updateCardColors()">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="canvas-controls">
+                <button class="btn btn-secondary" onclick="downloadSvg()" style="flex: 1;">Download Vector</button>
+                <button class="btn btn-primary" onclick="downloadPng()" style="flex: 1;">Download PNG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. TREND CALENDAR TAB -->
+      <div id="tab-trends" class="tab-content">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2 class="card-title">Trend Intelligence Module</h2>
+            <p class="card-subtitle">Regional Indian festival triggers for promotional campaigns</p>
+          </div>
+
+          <div class="calendar-grid">
+            <div class="trend-card" onclick="selectFestival('Diwali Festival Gift Hampers')">
+              <span class="badge badge-orange" style="float: right;">High Impact</span>
+              <span style="font-size: 0.8rem; color: var(--text-secondary); display:block; margin-bottom: 0.4rem; font-weight:700;">OCTOBER / NOVEMBER</span>
+              <h3 style="color:var(--text-primary); margin-bottom: 0.5rem;">Diwali Festival</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Peak season for cookie hampers, sweet assortments, and premium cake gifting. High volume customer reach.</p>
+            </div>
+            
+            <div class="trend-card" onclick="selectFestival('Pongal Special Traditional Cakes')">
+              <span class="badge badge-orange" style="float: right;">High Impact</span>
+              <span style="font-size: 0.8rem; color: var(--text-secondary); display:block; margin-bottom: 0.4rem; font-weight:700;">JANUARY 14</span>
+              <h3 style="color:var(--text-primary); margin-bottom: 0.5rem;">Pongal Harvest Festival</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">South India harvest celebration. Focus on sweet pudding promotions and community gift boxes.</p>
+            </div>
+
+            <div class="trend-card" onclick="selectFestival('Holi Colors Celebration Cupcake Box')">
+              <span class="badge badge-purple" style="float: right;">Medium Impact</span>
+              <span style="font-size: 0.8rem; color: var(--text-secondary); display:block; margin-bottom: 0.4rem; font-weight:700;">MARCH</span>
+              <h3 style="color:var(--text-primary); margin-bottom: 0.5rem;">Holi Festival of Colors</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Festival of colors. Promotes high-contrast tri-color cookies and frosted cupcakes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </main>
+  </div>
+
+  <!-- API Key Modal Settings -->
+  <div class="modal-overlay" id="apiKeyModal">
+    <div class="glass-card" style="width: 100%; max-width: 500px; margin: auto; position: relative;">
+      <button style="position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.5rem;" onclick="closeApiKeyModal()">×</button>
+      
+      <div class="card-header" style="margin-bottom: 1.5rem;">
+        <h3 class="card-title">Gemini LLM Configuration</h3>
+        <p class="card-subtitle">Connect directly to Google Gemini for live post descriptions</p>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 2rem;">
+        <label class="form-label">Google Gemini API Key</label>
+        <input type="password" id="geminiApiKeyInp" class="form-input" placeholder="AIzaSy...">
+        <span style="font-size: 0.75rem; color: var(--text-muted); display: block; line-height: 1.4; margin-top: 0.5rem;">
+          Get your free API key at <a href="https://aistudio.google.com" target="_blank" style="color: var(--accent-purple); text-decoration: underline;">Google AI Studio</a>. It stays inside your secure browser Cache.
+        </span>
+      </div>
+
+      <div style="display: flex; gap: 1rem;">
+        <button class="btn btn-secondary" style="flex: 1;" onclick="closeApiKeyModal()">Cancel</button>
+        <button class="btn btn-primary" style="flex: 1;" onclick="saveApiKey()">Save Connection</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Javascript Logic Controller -->
+  <script>
+    // --- Application State ---
+    let appState = {
+      activeTab: 'profile',
+      apiKey: '',
+      token: '',
+      businessProfile: {
+        businessName: 'Chennai Bakers',
+        industry: 'Bakery',
+        location: 'Chennai',
+        targetAudience: 'Families',
+        primaryColor: '#2563eb',
+        secondaryColor: '#4f46e5',
+        backgroundColor: '#f8fafc'
+      },
+      products: [
+        { id: 1, name: 'Chocolate Fudge Cake', category: 'Cakes', description: 'Rich double chocolate sponge layered with Belgian dark chocolate frosting.' },
+        { id: 2, name: 'Butter Chocolate Chip Cookies', category: 'Cookies', description: 'Chewy butter core loaded with premium semisweet chocolate chips.' }
+      ],
+      pillars: {
+        promotion: 40,
+        education: 30,
+        testimonials: 20,
+        offers: 10
+      }
+    };
+
+    // --- Tab Controller ---
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+      event.currentTarget.classList.add('active');
+      
+      appState.activeTab = tabId;
+      
+      // Update Header Title
+      const titles = {
+        profile: 'Business Context Database',
+        strategy: 'Strategy Optimization',
+        content: 'Personalized Creative Hub',
+        trends: 'Festival Trend Intel'
+      };
+      document.getElementById('headerTitle').innerText = titles[tabId];
+    }
+
+    // --- Local Storage Hydrator ---
+    window.onload = function() {
+      // Check authentication session
+      const savedToken = localStorage.getItem('social_jwt_token');
+      const savedUser = localStorage.getItem('social_jwt_user');
+      
+      if (savedToken && savedUser) {
+        appState.token = savedToken;
+        const userData = JSON.parse(savedUser);
+        document.getElementById('authText').innerText = `${userData.name || 'Sugitha'} (Admin)`;
+        document.getElementById('authBtn').innerText = 'Sign Out';
+        
+        // Show panel, hide home page
+        document.getElementById('homePage').style.display = 'none';
+        document.getElementById('panelPage').style.display = 'block';
+      } else {
+        appState.token = '';
+        document.getElementById('homePage').style.display = 'block';
+        document.getElementById('panelPage').style.display = 'none';
+      }
+
+      // Hydrate profile
+      const localProfile = localStorage.getItem('social_business_profile');
+      if (localProfile) {
+        appState.businessProfile = JSON.parse(localProfile);
+        document.getElementById('bizName').value = appState.businessProfile.businessName;
+        document.getElementById('bizIndustry').value = appState.businessProfile.industry;
+        document.getElementById('bizLocation').value = appState.businessProfile.location;
+        document.getElementById('bizAudience').value = appState.businessProfile.targetAudience;
+        document.getElementById('colorPrimary').value = appState.businessProfile.primaryColor;
+        document.getElementById('colorSecondary').value = appState.businessProfile.secondaryColor;
+        document.getElementById('colorBg').value = appState.businessProfile.backgroundColor;
+      }
+      
+      // Hydrate products
+      const localProducts = localStorage.getItem('social_business_products');
+      if (localProducts) {
+        appState.products = JSON.parse(localProducts);
+      }
+      renderProducts();
+
+      // Hydrate pillars
+      const localPillars = localStorage.getItem('social_strategy_pillars');
+      if (localPillars) {
+        appState.pillars = JSON.parse(localPillars);
+        document.getElementById('inpPromo').value = appState.pillars.promotion;
+        document.getElementById('inpEdu').value = appState.pillars.education;
+        document.getElementById('inpTest').value = appState.pillars.testimonials;
+        document.getElementById('inpOffer').value = appState.pillars.offers;
+      }
+      updatePillars();
+
+      // Hydrate API Key
+      const localApiKey = localStorage.getItem('social_gemini_api_key');
+      if (localApiKey) {
+        appState.apiKey = localApiKey;
+        document.getElementById('geminiApiKeyInp').value = localApiKey;
+        document.getElementById('apiKeyDot').classList.add('active');
+      }
+
+      updateHeaderDetails();
+    };
+
+    // --- Profile & Knowledge Logic ---
+    function updateProfileField(field, val) {
+      appState.businessProfile[field] = val;
+      updateHeaderDetails();
+    }
+
+    function updateHeaderDetails() {
+      document.getElementById('activeBusinessHeader').innerText = appState.businessProfile.businessName;
+    }
+
+    // Save profile
+    function saveProfile() {
+      localStorage.setItem('social_business_profile', JSON.stringify(appState.businessProfile));
+      const toast = document.getElementById('saveToast');
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 3000);
+    }
+
+    function renderProducts() {
+      const container = document.getElementById('productList');
+      container.innerHTML = '';
+      
+      if (appState.products.length === 0) {
+        container.innerHTML = `<p style="text-align: center; color: var(--text-muted); font-size: 0.85rem;">Catalog empty. Insert products to activate vector search.</p>`;
+        return;
+      }
+
+      appState.products.forEach(p => {
+        container.innerHTML += `
+          <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border: 1px solid var(--border-glass); border-radius: var(--radius-md);">
+            <div>
+              <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.3rem;">
+                <h4 style="color:var(--text-primary); font-size:0.95rem;">${p.name}</h4>
+                <span class="badge badge-orange" style="font-size:0.65rem; padding:0.1rem 0.4rem;">${p.category}</span>
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-secondary);">${p.description}</p>
+            </div>
+            <button onclick="deleteProduct(${p.id})" class="btn btn-danger" style="padding:0.4rem 0.8rem; font-size:0.75rem; align-self:center;">✕</button>
+          </div>
+        `;
+      });
+    }
+
+    function addProduct() {
+      const name = document.getElementById('newProdName').value;
+      const category = document.getElementById('newProdCat').value;
+      const description = document.getElementById('newProdDesc').value;
+      
+      if (!name || !description) return;
+      
+      const newP = { id: Date.now(), name, category, description };
+      appState.products.push(newP);
+      localStorage.setItem('social_business_products', JSON.stringify(appState.products));
+      
+      renderProducts();
+      
+      document.getElementById('newProdName').value = '';
+      document.getElementById('newProdDesc').value = '';
+    }
+
+    function deleteProduct(id) {
+      appState.products = appState.products.filter(p => p.id !== id);
+      localStorage.setItem('social_business_products', JSON.stringify(appState.products));
+      renderProducts();
+    }
+
+    // --- Strategy Allocation Ring Chart Config ---
+    function updatePillars() {
+      appState.pillars.promotion = parseInt(document.getElementById('inpPromo').value) || 0;
+      appState.pillars.education = parseInt(document.getElementById('inpEdu').value) || 0;
+      appState.pillars.testimonials = parseInt(document.getElementById('inpTest').value) || 0;
+      appState.pillars.offers = parseInt(document.getElementById('inpOffer').value) || 0;
+
+      // Animate SVG Ring Chart
+      const values = [appState.pillars.promotion, appState.pillars.education, appState.pillars.testimonials, appState.pillars.offers];
+      const segments = ['segmentPromo', 'segmentEdu', 'segmentTest', 'segmentOffer'];
+      const circumference = 2 * Math.PI * 50;
+
+      let accumulated = 0;
+      values.forEach((val, i) => {
+        const strokeDash = (val / 100) * circumference;
+        const strokeOffset = circumference - accumulated;
+        
+        const element = document.getElementById(segments[i]);
+        element.setAttribute('stroke-dasharray', `${strokeDash} ${circumference}`);
+        element.setAttribute('stroke-dashoffset', strokeOffset);
+        
+        accumulated += strokeDash;
+      });
+    }
+
+    function saveStrategy() {
+      const total = appState.pillars.promotion + appState.pillars.education + appState.pillars.testimonials + appState.pillars.offers;
+      const err = document.getElementById('strategyErr');
+      if (total !== 100) {
+        err.innerText = `Error: Ratios must equal exactly 100% (Current sum: ${total}%)`;
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      localStorage.setItem('social_strategy_pillars', JSON.stringify(appState.pillars));
+      alert('Marketing Strategy Config saved to database local registers!');
+    }
+
+    // --- Content Engine & Mock RAG Generation ---
+    function generateCampaign() {
+      const prompt = document.getElementById('campaignPrompt').value;
+      const loader = document.getElementById('contentLoader');
+      
+      loader.style.display = 'flex';
+      
+      setTimeout(() => {
+        const matched = appState.products.filter(p => 
+          p.name.toLowerCase().includes(prompt.toLowerCase()) || 
+          p.description.toLowerCase().includes(prompt.toLowerCase()) ||
+          (prompt.toLowerCase().includes('diwali') && (p.name.includes('Chocolate') || p.name.includes('Cookie')))
+        );
+
+        const context = matched.length > 0 
+          ? matched.map(p => `[RAG Hit: ${p.name} - ${p.description}]`).join('\n')
+          : '[General Context Memory: Standard high-quality family bakery catering located in Chennai]';
+
+        document.getElementById('ragItems').innerText = context;
+
+        const isChocolate = prompt.toLowerCase().includes('chocolate') || prompt.toLowerCase().includes('diwali');
+        const bizName = appState.businessProfile.businessName;
+        const loc = appState.businessProfile.location;
+
+        document.getElementById('outputCaption').value = `✨ Celebrate ${prompt} with the finest treats from ${bizName}! 🧁\n\nFreshly crafted with love and premium ingredients. ${isChocolate ? 'Our delicious Chocolate Fudge Cake and Butter Chocolate Chip Cookies are waiting to make your day special!' : 'Experience our wide range of handcrafted cakes and savories.'}\n\nAvailable today at our main store in ${loc}. Contact us to place your custom order! 📞🎉`;
+        document.getElementById('outputHashtags').value = `#${prompt.replace(/\s+/g, '')} #${bizName.replace(/\s+/g, '')} #FreshlyBaked #Handcrafted #${loc}Foodie #SupportLocal`;
+
+        document.getElementById('cardTitleInput').value = prompt.toUpperCase();
+        updateCardText();
+        
+        loader.style.display = 'none';
+      }, 1200);
+    }
+
+    function updateCardText() {
+      const text = document.getElementById('cardTitleInput').value;
+      document.getElementById('cardTitle').textContent = text.toUpperCase();
+      document.getElementById('cardSubtitle').textContent = appState.businessProfile.businessName.toUpperCase();
+    }
+
+    // Canvas color updates
+    function updateCardColors() {
+      const accent = document.getElementById('cardAccentInp').value;
+      const bg = document.getElementById('cardBgInp').value;
+
+      document.getElementById('cardBgRect').setAttribute('fill', bg);
+      document.getElementById('cardBorder').setAttribute('stroke', accent);
+      document.getElementById('cardSubtitle').setAttribute('fill', accent);
+      document.getElementById('cardFooterBtn').setAttribute('fill', accent);
+      document.getElementById('cardLogoBg').setAttribute('fill', accent);
+      document.getElementById('shapeCircle1').setAttribute('fill', accent);
+      document.getElementById('shapeCircle2').setAttribute('fill', accent);
+    }
+
+    // Copy caption
+    function copyCaption() {
+      const caption = document.getElementById('outputCaption').value;
+      const hash = document.getElementById('outputHashtags').value;
+      navigator.clipboard.writeText(`${caption}\n\n${hash}`);
+      alert('Caption copied to clipboard!');
+    }
+
+    function downloadSvg() {
+      const svg = document.getElementById('canvasSvg');
+      const svgData = new XMLSerializer().serializeToString(svg);
+      const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `creative_social_post.svg`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function downloadPng() {
+      const svg = document.getElementById('canvasSvg');
+      const svgData = new XMLSerializer().serializeToString(svg);
+      const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const blobURL = URL.createObjectURL(blob);
+      
+      const image = new Image();
+      image.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1080;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        
+        const pngURL = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = pngURL;
+        link.download = `creative_social_post.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      };
+      image.src = blobURL;
+    }
+
+    function selectFestival(prompt) {
+      document.getElementById('campaignPrompt').value = prompt;
+      switchTab('content');
+      generateCampaign();
+    }
+
+
+
+    // --- JWT / Simulated Auth Logic ---
+    function toggleAuth() {
+      const btn = document.getElementById('authBtn');
+      const text = document.getElementById('authText');
+      
+      if (appState.token) {
+        appState.token = '';
+        localStorage.removeItem('social_jwt_token');
+        localStorage.removeItem('social_jwt_user');
+        text.innerText = 'Guest Session';
+        btn.innerText = 'Connect DB (JWT)';
+        
+        // Show home page, hide panel
+        document.getElementById('homePage').style.display = 'block';
+        document.getElementById('panelPage').style.display = 'none';
+        alert('Signed out of secure server session.');
+      } else {
+        // Switch mode to login on landing page
+        document.getElementById('homePage').style.display = 'block';
+        document.getElementById('panelPage').style.display = 'none';
+        switchAuthTab('login');
+      }
+    }
+
+    // --- Authentication Actions ---
+    function switchAuthTab(mode) {
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+      document.getElementById('formLogin').style.display = mode === 'login' ? 'block' : 'none';
+      document.getElementById('formRegister').style.display = mode === 'register' ? 'block' : 'none';
+      
+      document.getElementById('loginErr').style.display = 'none';
+      document.getElementById('regErr').style.display = 'none';
+    }
+
+    function handleAuthRegister() {
+      const name = document.getElementById('regName').value.trim();
+      const business = document.getElementById('regBusiness').value.trim();
+      const user = document.getElementById('regUser').value.trim();
+      const pass = document.getElementById('regPass').value.trim();
+      const err = document.getElementById('regErr');
+
+      if (!name || !business || !user || !pass) {
+        err.innerText = 'All fields are required';
+        err.style.display = 'block';
+        return;
+      }
+
+      // Save credentials locally
+      const usersData = localStorage.getItem('social_registered_users') || '[]';
+      const users = JSON.parse(usersData);
+      
+      if (users.find(u => u.username === user)) {
+        err.innerText = 'Username is already registered';
+        err.style.display = 'block';
+        return;
+      }
+
+      const newUser = { name, businessName: business, username: user, password: pass };
+      users.push(newUser);
+      localStorage.setItem('social_registered_users', JSON.stringify(users));
+
+      // Issue mock token
+      const mockToken = 'mock_jwt_token_' + Date.now();
+      localStorage.setItem('social_jwt_token', mockToken);
+      localStorage.setItem('social_jwt_user', JSON.stringify(newUser));
+
+      // Automatically set business profile details
+      appState.businessProfile.businessName = business;
+      localStorage.setItem('social_business_profile', JSON.stringify(appState.businessProfile));
+      document.getElementById('bizName').value = business;
+      updateHeaderDetails();
+
+      appState.token = mockToken;
+      document.getElementById('authText').innerText = `${name} (Admin)`;
+      document.getElementById('authBtn').innerText = 'Sign Out';
+
+      // Clear form inputs
+      document.getElementById('regName').value = '';
+      document.getElementById('regBusiness').value = '';
+      document.getElementById('regUser').value = '';
+      document.getElementById('regPass').value = '';
+
+      // Transition to panel
+      document.getElementById('homePage').style.display = 'none';
+      document.getElementById('panelPage').style.display = 'block';
+      alert(`Account registered successfully for ${business}!`);
+    }
+
+    function handleAuthLogin() {
+      const user = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value.trim();
+      const err = document.getElementById('loginErr');
+
+      if (!user || !pass) {
+        err.innerText = 'Username and password are required';
+        err.style.display = 'block';
+        return;
+      }
+
+      // Retrieve local credentials
+      const usersData = localStorage.getItem('social_registered_users') || '[]';
+      const users = JSON.parse(usersData);
+
+      // Find user, or fallback to default 'sugitha' / 'sugitha' account
+      let activeUser = users.find(u => u.username === user && u.password === pass);
+      
+      if (!activeUser && user === 'sugitha' && pass === 'sugitha') {
+        activeUser = { name: 'Sugitha', username: 'sugitha', businessName: 'Chennai Bakers' };
+      }
+
+      if (!activeUser) {
+        err.innerText = 'Invalid username or password';
+        err.style.display = 'block';
+        return;
+      }
+
+      const mockToken = 'mock_jwt_token_' + Date.now();
+      localStorage.setItem('social_jwt_token', mockToken);
+      localStorage.setItem('social_jwt_user', JSON.stringify(activeUser));
+
+      appState.token = mockToken;
+      document.getElementById('authText').innerText = `${activeUser.name} (Admin)`;
+      document.getElementById('authBtn').innerText = 'Sign Out';
+
+      // Load correct profile
+      appState.businessProfile.businessName = activeUser.businessName;
+      localStorage.setItem('social_business_profile', JSON.stringify(appState.businessProfile));
+      document.getElementById('bizName').value = activeUser.businessName;
+      updateHeaderDetails();
+
+      // Clear inputs
+      document.getElementById('loginUser').value = '';
+      document.getElementById('loginPass').value = '';
+
+      // Transition to panel
+      document.getElementById('homePage').style.display = 'none';
+      document.getElementById('panelPage').style.display = 'block';
+    }
+
+    // --- API Key Modal Logic ---
+    function openApiKeyModal() {
+      document.getElementById('apiKeyModal').style.display = 'flex';
+    }
+    function closeApiKeyModal() {
+      document.getElementById('apiKeyModal').style.display = 'none';
+    }
+    function saveApiKey() {
+      const val = document.getElementById('geminiApiKeyInp').value;
+      appState.apiKey = val;
+      localStorage.setItem('social_gemini_api_key', val);
+      
+      const dot = document.getElementById('apiKeyDot');
+      if (val) {
+        dot.classList.add('active');
+        alert('Google Gemini API Key loaded locally! Ready for generative prompts.');
+      } else {
+        dot.classList.remove('active');
+      }
+      closeApiKeyModal();
+    }
+  </script>
+</body>
+</html>

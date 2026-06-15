@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PostAI - User Flow Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f1117;
+    color: #fff;
+    padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #f5576c, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle { text-align: center; color: #666; font-size: 13px; margin-bottom: 24px; }
+  .flow-container {
+    background: #1a1d2e;
+    border: 1px solid #2a2d3e;
+    border-radius: 16px;
+    padding: 20px;
+    overflow-x: auto;
+  }
+  .flow-title {
+    font-size: 16px; font-weight: 700; color: #f5576c;
+    margin-bottom: 20px; text-align: center;
+  }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-top: 20px; justify-content: center;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px; font-size: 12px; color: #888;
+  }
+  .legend-box { width: 16px; height: 16px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<h1>🔄 PostAI — User Flow Diagram</h1>
+<p class="subtitle">User Flow Diagram — AI Marketing Assistant</p>
+
+<div class="flow-container">
+  <div class="flow-title">🔄 User Flow Diagram</div>
+  <svg width="100%" viewBox="0 0 500 1100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arr2" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+      </marker>
+    </defs>
+
+    <!-- START -->
+    <ellipse cx="250" cy="40" rx="70" ry="28" fill="#1a3a1a" stroke="#22c55e" stroke-width="2.5"/>
+    <text x="250" y="45" text-anchor="middle" fill="#22c55e" font-size="14" font-weight="700">START</text>
+    <line x1="250" y1="68" x2="250" y2="95" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+    <!-- App Open -->
+    <rect x="155" y="100" width="190" height="45" rx="22" fill="#1e3a5f" stroke="#3b82f6" stroke-width="2"/>
+    <text x="250" y="128" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="600">App Open / Visit</text>
+    <line x1="250" y1="145" x2="250" y2="172" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+    <!-- Sign Up -->
+    <rect x="155" y="177" width="190" height="45" rx="22" fill="#1e3a5f" stroke="#3b82f6" stroke-width="2"/>
+    <text x="250" y="205" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="600">Sign Up / Login</text>
+    <line x1="250" y1="222" x2="250" y2="249" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+    <!-- Decision: First Time? -->
+    <polygon points="250,255 330,295 250,335 170,295" fill="#1a1a2a" stroke="#a855f7" stroke-width="2"/>
+    <text x="250" y="290" text-anchor="middle" fill="#c084fc" font-size="12" font-weight="700">First Time?</text>
+    <text x="250" y="305" text-anchor="middle" fill="#c084fc" font-size="11">User</text>
+
+    <!-- YES branch -->
+    <line x1="330" y1="295" x2="420" y2="295" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+    <text x="370" y="285" fill="#22c55e" font-size="12" font-weight="600">YES</text>
+
+    <!-- Business Form -->
+    <rect x="425" y="265" width="60" height="60" rx="8" fill="#3b1f5e" stroke="#a855f7" stroke-width="2"/>
+    <text x="455" y="290" text-anchor="middle" fill="#d8b4fe" font-size="10">Business</text>
+    <text x="455" y="305" text-anchor="middle" fill="#d8b4fe" font-size="10">Details</text>
+    <text x="455" y="318" text-anchor="middle" fill="#d8b4fe" font-size="10">Form</text>
+    <line x1="455" y1="325" x2="455" y2="395" stroke="#555" stroke-width="1.5"/>
+    <line x1="455" y1="395" x2="250" y2="395" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+    <!-- NO branch -->
+    <line x1="250" y1="335" x2="250" y2="395" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+    <text x="215" y="365" fill="#f5576c" font-size="12" font-weight="600">NO</text>
+
+    <!-- Dashboard -->
+    <rect x="155" y="400" width="190" height="45" rx="22" fill="#3b2a0a" stroke="#f59e0b" stroke-width="2"/>
+    <text x="250" y="428" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="600">Dashboard</text>
+    <line x1="250" y1="445" x2="250" y2="472" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+    <!-- Click Generate -->
+    <rect x="145" y="477" width="210" height="45" rx="22" fill="#1a3a1a" stroke="#22c55e" stroke-width="2"/>
+    <text x="250" y="505" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="600">Click "Create Post"</text>
+    <line x1="250" y1="522" x2="250" y2="549" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+    <!-- AI Processing -->
+    <rect x="140" y="554" width="220" height="70" rx="12" fill="#0f2a2a" stroke="#06b6d4" stroke-width="2"/>
+    <text x="250" y="578" text-anchor="middle" fill="#67e8f9" font-size="12" font-weight="700">AI Processing</text>
+    <text x="250" y="596" text-anchor="middle" fill="#a5f3fc" font-size="10">• Festival Check</text>
+    <text x="250" y="612" text-anchor="middle" fill="#a5f3fc" font-size="10">• Day Theme • Caption Generate</text>
+    <line x1="250" y1="624" x2="250" y2="651" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+    <!-- Post Output -->
+    <rect x="130" y="656" width="240" height="100" rx="12" fill="#2a1800" stroke="#f59e0b" stroke-width="2"/>
+    <text x="250" y="680" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">Post Output Ready ✨</text>
+    <text x="250" y="700" text-anchor="middle" fill="#fde68a" font-size="11">📌 Post Idea</text>
+    <text x="250" y="716" text-anchor="middle" fill="#fde68a" font-size="11">✍️ Caption + Hashtags</text>
+    <text x="250" y="732" text-anchor="middle" fill="#fde68a" font-size="11">🎨 Design Idea + Best Time</text>
+    <line x1="250" y1="756" x2="250" y2="783" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+    <!-- Decision: User Action -->
+    <polygon points="250,789 340,829 250,869 160,829" fill="#1a1a2a" stroke="#f093fb" stroke-width="2"/>
+    <text x="250" y="824" text-anchor="middle" fill="#f0abfc" font-size="12" font-weight="700">User Action?</text>
+
+    <!-- Copy branch -->
+    <line x1="160" y1="829" x2="80" y2="829" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+    <text x="115" y="820" fill="#22c55e" font-size="11">Copy</text>
+    <rect x="20" y="850" width="120" height="40" rx="8" fill="#1a3a1a" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="80" y="875" text-anchor="middle" fill="#4ade80" font-size="11">Copy Caption</text>
+
+    <!-- New Post branch -->
+    <line x1="340" y1="829" x2="420" y2="829" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+    <text x="375" y="820" fill="#f093fb" font-size="11">New Post</text>
+    <rect x="360" y="850" width="120" height="40" rx="8" fill="#3b1020" stroke="#f093fb" stroke-width="1.5"/>
+    <text x="420" y="875" text-anchor="middle" fill="#f0abfc" font-size="11">Generate Again</text>
+
+    <!-- Loop back -->
+    <line x1="420" y1="890" x2="420" y2="960" stroke="#555" stroke-width="1.5"/>
+    <line x1="420" y1="960" x2="50" y2="960" stroke="#555" stroke-width="1.5"/>
+    <line x1="50" y1="960" x2="50" y2="490" stroke="#555" stroke-width="1.5"/>
+    <line x1="50" y1="490" x2="145" y2="490" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+    <text x="60" y="720" fill="#888" font-size="11" transform="rotate(-90, 60, 720)">Loop - Generate New Post</text>
+
+    <!-- END -->
+    <line x1="80" y1="890" x2="80" y2="1040" stroke="#555" stroke-width="1.5"/>
+    <line x1="80" y1="1040" x2="250" y2="1040" stroke="#555" stroke-width="1.5" marker-end="url(#arr2)"/>
+    <ellipse cx="250" cy="1065" rx="70" ry="28" fill="#3b1a1a" stroke="#f5576c" stroke-width="2.5"/>
+    <text x="250" y="1070" text-anchor="middle" fill="#f87171" font-size="14" font-weight="700">END</text>
+  </svg>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-box" style="background:#1e3a5f;border:1px solid #3b82f6;border-radius:20px"></div> Process / Action</div>
+    <div class="legend-item"><div class="legend-box" style="background:#1a1a2a;border:1px solid #a855f7;transform:rotate(45deg)"></div> Decision</div>
+    <div class="legend-item"><div class="legend-box" style="background:#1a3a1a;border:1px solid #22c55e;border-radius:50%"></div> Start / End</div>
+  </div>
+</div>
+
+</body>
+</html>
