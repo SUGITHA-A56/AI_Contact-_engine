@@ -18,6 +18,16 @@ import StrategyPlanner from './components/StrategyPlanner';
 import ContentGenerator from './components/ContentGenerator';
 import TrendCalendar from './components/TrendCalendar';
 
+export default function App() {
+  const [token, setToken] = useState('');
+  const [user, setUser] = useState(null);
+  const [businessProfile, setBusinessProfile] = useState(null);
+  const [activeBusiness, setActiveBusiness] = useState('');
+  const [activeTab, setActiveTab] = useState('profile');
+  const [apiKey, setApiKey] = useState('');
+  const [tempApiKey, setTempApiKey] = useState('');
+  const [showSettings, setShowSettings] = useState(false);
+
   // Auth Mode States
   const [authMode, setAuthMode] = useState('login'); // 'login' or 'register'
   
@@ -60,6 +70,10 @@ import TrendCalendar from './components/TrendCalendar';
     // Inject the prompt and switch tab to generator
     localStorage.setItem('social_temp_prompt', trendPrompt);
     setActiveTab('content');
+  };
+
+  const handleLogin = () => {
+    setAuthMode('login');
   };
 
   const handleRegister = (e) => {
@@ -172,8 +186,13 @@ import TrendCalendar from './components/TrendCalendar';
   if (!token) {
     return (
       <div className="home-container">
+        <div className="grid-overlay"></div>
         <div className="home-hero">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '3rem' }}>
+          <div className="hero-badge">
+            <div className="hero-badge-dot"></div>
+            <span>Secure Context Memory v2.0</span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '2rem' }}>
             <div className="logo-icon">⚡</div>
             <div>
               <h1 className="logo-text" style={{ fontSize: '1.5rem' }}>Context Engine</h1>
@@ -368,23 +387,23 @@ import TrendCalendar from './components/TrendCalendar';
         {/* Main routing rendering */}
         <div style={{ minHeight: '60vh' }}>
           {activeTab === 'profile' && (
-            <BusinessProfile token={token} onProfileUpdate={handleProfileUpdate} />
+            <BusinessProfile token={token} username={user ? user.username : ''} onProfileUpdate={handleProfileUpdate} />
           )}
           {activeTab === 'strategy' && (
-            <StrategyPlanner token={token} activeBusiness={activeBusiness} />
+            <StrategyPlanner token={token} username={user ? user.username : ''} activeBusiness={activeBusiness} businessProfile={businessProfile} apiKey={apiKey} />
           )}
           {activeTab === 'content' && (
-            <ContentGenerator token={token} businessProfile={businessProfile} />
+            <ContentGenerator token={token} username={user ? user.username : ''} businessProfile={businessProfile} apiKey={apiKey} />
           )}
           {activeTab === 'trends' && (
-            <TrendCalendar onSelectTrend={handleSelectTrend} />
+            <TrendCalendar businessProfile={businessProfile} onSelectTrend={handleSelectTrend} username={user ? user.username : ''} />
           )}
         </div>
       </main>
 
       {/* Settings Modal - API Key Config */}
       {showSettings && (
-        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0, 0, 0, 0.55)', backdropFilter: 'blur(4px)', zIndex: 100, display: 'flex', alignItems: 'center', justifyCenter: 'center', justifyContent: 'center' }}>
+        <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0, 0, 0, 0.55)', backdropFilter: 'blur(4px)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div className="glass-card" style={{ width: '100%', maxWidth: '500px', margin: 'auto', position: 'relative' }}>
             <button 
               style={{ position: 'absolute', top: '1.5rem', right: '1.5rem', background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer' }}

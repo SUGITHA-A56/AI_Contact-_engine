@@ -540,78 +540,209 @@
       display: flex;
       min-height: 100vh;
       width: 100%;
-      background-color: var(--bg-primary);
+      background-color: #f8fafc;
+      position: relative;
+      overflow: hidden;
     }
+    
+    /* Modern Mesh Gradient Orbs */
+    .home-container::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+      top: -10%;
+      left: -5%;
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatOrb 15s ease-in-out infinite alternate;
+    }
+    
+    .home-container::after {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+      bottom: -10%;
+      right: 10%;
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatOrb2 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(50px, 30px) scale(1.1); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-40px, -50px) scale(1.05); }
+    }
+
+    /* Grid Overlay Pattern */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#e2e8f0 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      opacity: 0.7;
+      z-index: 0;
+      pointer-events: none;
+    }
+
     .home-hero {
       flex: 1.2;
-      padding: 4rem 5rem;
+      padding: 4rem 5.5rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
-      border-right: 1px solid var(--border-glass);
+      position: relative;
+      z-index: 1;
     }
+    
     .home-auth-panel {
       flex: 0.8;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 3rem;
-      background-color: var(--bg-primary);
+      position: relative;
+      z-index: 1;
     }
+
+    /* Gorgeous Glassmorphic Authentication Card */
     .auth-card {
       width: 100%;
       max-width: 440px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-lg);
-      padding: 2.5rem;
-      box-shadow: var(--shadow-card);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05), 0 20px 40px -15px rgba(37, 99, 235, 0.08);
+      transition: var(--transition-smooth);
     }
+    
+    .auth-card:hover {
+      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.07), 0 25px 45px -15px rgba(37, 99, 235, 0.12);
+      border-color: rgba(37, 99, 235, 0.2);
+    }
+
     .auth-tabs {
       display: flex;
-      border-bottom: 2px solid var(--bg-tertiary);
+      border-bottom: 2px solid #f1f5f9;
       margin-bottom: 2rem;
+      gap: 1rem;
     }
+    
     .auth-tab {
       flex: 1;
-      padding: 0.75rem;
+      padding: 0.85rem;
       text-align: center;
       font-family: var(--font-heading);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: var(--text-secondary);
       cursor: pointer;
       border-bottom: 2px solid transparent;
       margin-bottom: -2px;
       transition: var(--transition-smooth);
     }
+    
+    .auth-tab:hover {
+      color: var(--text-primary);
+    }
+
     .auth-tab.active {
       color: var(--accent-blue);
       border-bottom-color: var(--accent-blue);
     }
+
+    /* Modern Styled Feature Items */
     .feature-item {
       display: flex;
       align-items: flex-start;
-      gap: 1rem;
+      gap: 1.25rem;
       margin-top: 1.5rem;
-      padding: 1rem;
-      background: #ffffff;
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      border-radius: 16px;
       transition: var(--transition-smooth);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
     }
+    
     .feature-item:hover {
-      border-color: var(--border-glass-active);
-      transform: translateY(-1px);
+      border-color: rgba(37, 99, 235, 0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.05);
+      background: #ffffff;
     }
+    
     .feature-icon {
       font-size: 1.5rem;
-      padding: 0.5rem;
-      background-color: var(--accent-blue-glow);
-      border-radius: var(--radius-sm);
+      padding: 0.65rem;
+      background-color: rgba(37, 99, 235, 0.08);
+      border-radius: 12px;
       color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+
+    /* Elegant Hero Badge */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background-color: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.15);
+      border-radius: 9999px;
+      color: var(--accent-blue);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2rem;
+      align-self: flex-start;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-blue);
+      border-radius: 50%;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.5; }
+    }
+
+    /* Enhanced inputs for Auth Card */
+    .auth-card .form-input {
+      padding: 0.95rem 1.25rem;
+      background-color: rgba(248, 250, 252, 0.8);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      border-radius: 12px;
+    }
+    
+    .auth-card .form-input:focus {
+      background-color: #ffffff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+    
     @media (max-width: 960px) {
       .home-container {
         flex-direction: column;
@@ -632,9 +763,14 @@
   <!-- Home Page Landing / Auth -->
   <div id="homePage" style="display: none;">
     <div class="home-container">
+      <div class="grid-overlay"></div>
       <!-- Left side: Hero & Features -->
       <div class="home-hero">
-        <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 3rem;">
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          <span>Secure Context Memory v2.0</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 2rem;">
           <div class="logo-icon">⚡</div>
           <div>
             <h1 class="logo-text" style="font-size: 1.5rem;">Context Engine</h1>
@@ -934,26 +1070,13 @@
             </div>
             
             <h3 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 1rem;">Posting Slots</h3>
-            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem;">
-              <div style="display: flex; justify-content: space-between; padding: 0.8rem; background: var(--bg-primary); border: 1px solid var(--border-glass); border-radius: var(--radius-sm);">
-                <div><strong>Monday @ 9:00 AM</strong> - Recipe & Tips</div>
-                <span class="badge badge-purple">Education</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; padding: 0.8rem; background: var(--bg-primary); border: 1px solid var(--border-glass); border-radius: var(--radius-sm);">
-                <div><strong>Wednesday @ 4:00 PM</strong> - Customer Review</div>
-                <span class="badge badge-cyan">Testimonials</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; padding: 0.8rem; background: var(--bg-primary); border: 1px solid var(--border-glass); border-radius: var(--radius-sm);">
-                <div><strong>Friday @ 11:00 AM</strong> - Cake Showcase</div>
-                <span class="badge badge-orange">Promotion</span>
-              </div>
+            <div id="strategySlotsContainer" style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem;">
+              <!-- Dynamic Slots will be populated here -->
             </div>
 
             <h3 style="font-size: 1rem; color: var(--text-primary); margin-bottom: 1rem;">Learning Feedback Loops</h3>
-            <div style="padding: 1rem; background: var(--accent-purple-glow); border: 1px dashed rgba(67, 56, 202, 0.2); border-radius: var(--radius-md);">
-              <p style="font-size: 0.85rem; line-height: 1.4; color: var(--text-secondary);">
-                🔄 <strong>Learning loop active:</strong> Testimonial posts average 28% engagement vs 12% on direct promotion. Prompt constructor will prioritize storyboards and reviews.
-              </p>
+            <div id="learningLoopContainer">
+              <!-- Dynamic Feedback will be populated here -->
             </div>
           </div>
         </div>
@@ -1126,6 +1249,18 @@
 
   <!-- Javascript Logic Controller -->
   <script>
+    // --- Storage Key Scope Suffix Helper ---
+    function getStorageKey(base) {
+      const savedUser = localStorage.getItem('social_jwt_user');
+      if (savedUser) {
+        try {
+          const u = JSON.parse(savedUser);
+          if (u && u.username) return `${base}_${u.username}`;
+        } catch (e) {}
+      }
+      return base;
+    }
+
     // --- Application State ---
     let appState = {
       activeTab: 'profile',
@@ -1193,35 +1328,74 @@
         document.getElementById('panelPage').style.display = 'none';
       }
 
-      // Hydrate profile
-      const localProfile = localStorage.getItem('social_business_profile');
+      // Hydrate profile based on active session
+      const localProfile = localStorage.getItem(getStorageKey('social_business_profile'));
       if (localProfile) {
         appState.businessProfile = JSON.parse(localProfile);
-        document.getElementById('bizName').value = appState.businessProfile.businessName;
-        document.getElementById('bizIndustry').value = appState.businessProfile.industry;
-        document.getElementById('bizLocation').value = appState.businessProfile.location;
-        document.getElementById('bizAudience').value = appState.businessProfile.targetAudience;
-        document.getElementById('colorPrimary').value = appState.businessProfile.primaryColor;
-        document.getElementById('colorSecondary').value = appState.businessProfile.secondaryColor;
-        document.getElementById('colorBg').value = appState.businessProfile.backgroundColor;
+      } else {
+        const savedUser = localStorage.getItem('social_jwt_user');
+        if (savedUser) {
+          const u = JSON.parse(savedUser);
+          appState.businessProfile = {
+            businessName: u.businessName || 'My Business',
+            industry: '',
+            location: '',
+            targetAudience: '',
+            primaryColor: '#2563eb',
+            secondaryColor: '#4f46e5',
+            backgroundColor: '#f8fafc'
+          };
+        } else {
+          appState.businessProfile = {
+            businessName: 'Chennai Bakers',
+            industry: 'Bakery',
+            location: 'Chennai',
+            targetAudience: 'Families',
+            primaryColor: '#2563eb',
+            secondaryColor: '#4f46e5',
+            backgroundColor: '#f8fafc'
+          };
+        }
       }
       
-      // Hydrate products
-      const localProducts = localStorage.getItem('social_business_products');
+      // Populate DOM profile inputs
+      document.getElementById('bizName').value = appState.businessProfile.businessName || '';
+      document.getElementById('bizIndustry').value = appState.businessProfile.industry || '';
+      document.getElementById('bizLocation').value = appState.businessProfile.location || '';
+      document.getElementById('bizAudience').value = appState.businessProfile.targetAudience || '';
+      document.getElementById('colorPrimary').value = appState.businessProfile.primaryColor || '#2563eb';
+      document.getElementById('colorSecondary').value = appState.businessProfile.secondaryColor || '#4f46e5';
+      document.getElementById('colorBg').value = appState.businessProfile.backgroundColor || '#f8fafc';
+      
+      // Hydrate products catalog based on active session
+      const localProducts = localStorage.getItem(getStorageKey('social_business_products'));
       if (localProducts) {
         appState.products = JSON.parse(localProducts);
+      } else {
+        const savedUser = localStorage.getItem('social_jwt_user');
+        if (savedUser && JSON.parse(savedUser).username !== 'sugitha') {
+          appState.products = [];
+        } else {
+          appState.products = [
+            { id: 1, name: 'Chocolate Fudge Cake', category: 'Cakes', description: 'Rich double chocolate sponge layered with Belgian dark chocolate frosting.' },
+            { id: 2, name: 'Butter Chocolate Chip Cookies', category: 'Cookies', description: 'Chewy butter core loaded with premium semisweet chocolate chips.' }
+          ];
+        }
       }
       renderProducts();
 
-      // Hydrate pillars
-      const localPillars = localStorage.getItem('social_strategy_pillars');
+      // Hydrate strategy pillars based on active session
+      const localPillars = localStorage.getItem(getStorageKey('social_strategy_pillars'));
       if (localPillars) {
         appState.pillars = JSON.parse(localPillars);
-        document.getElementById('inpPromo').value = appState.pillars.promotion;
-        document.getElementById('inpEdu').value = appState.pillars.education;
-        document.getElementById('inpTest').value = appState.pillars.testimonials;
-        document.getElementById('inpOffer').value = appState.pillars.offers;
+      } else {
+        appState.pillars = { promotion: 40, education: 30, testimonials: 20, offers: 10 };
       }
+      document.getElementById('inpPromo').value = appState.pillars.promotion;
+      document.getElementById('inpEdu').value = appState.pillars.education;
+      document.getElementById('inpTest').value = appState.pillars.testimonials;
+      document.getElementById('inpOffer').value = appState.pillars.offers;
+      
       updatePillars();
 
       // Hydrate API Key
@@ -1232,22 +1406,117 @@
         document.getElementById('apiKeyDot').classList.add('active');
       }
 
+      // Update Header & Canvas visuals on load
       updateHeaderDetails();
+      document.getElementById('cardSubtitle').textContent = appState.businessProfile.businessName.toUpperCase();
+      renderStrategySlots();
+      updateCatalogPlaceholders();
     };
 
     // --- Profile & Knowledge Logic ---
     function updateProfileField(field, val) {
       appState.businessProfile[field] = val;
       updateHeaderDetails();
+      if (field === 'businessName' || field === 'industry') {
+        renderStrategySlots();
+        updateCatalogPlaceholders();
+      }
     }
 
     function updateHeaderDetails() {
       document.getElementById('activeBusinessHeader').innerText = appState.businessProfile.businessName;
     }
 
+    function renderStrategySlots() {
+      const bizName = appState.businessProfile.businessName || 'My Business';
+      const industry = (appState.businessProfile.industry || 'Business').toLowerCase();
+      
+      let slot1, slot2, slot3, feedback;
+      if (industry.includes('bakery') || industry.includes('cake') || industry.includes('food') || bizName.toLowerCase().includes('baker') || bizName.toLowerCase().includes('cake')) {
+        slot1 = 'Recipe & Tips';
+        slot2 = 'Customer Review';
+        slot3 = 'Cake Showcase';
+        feedback = `<p style="font-size: 0.85rem; line-height: 1.4; color: var(--text-secondary);">
+          🔄 <strong>Learning loop active:</strong> Testimonial posts average 28% engagement vs 12% on direct promotion. Prompt constructor will prioritize storyboards and reviews.
+        </p>`;
+      } else if (industry.includes('cloth') || industry.includes('shop') || industry.includes('boutique') || industry.includes('fashion') || industry.includes('wear') || bizName.toLowerCase().includes('cloth') || bizName.toLowerCase().includes('boutique') || bizName.toLowerCase().includes('wear') || bizName.toLowerCase().includes('prince')) {
+        slot1 = 'Style Tips & Trends';
+        slot2 = 'Customer Styling Review';
+        slot3 = 'New Season Showcase';
+        feedback = `<p style="font-size: 0.85rem; line-height: 1.4; color: var(--text-secondary);">
+          🔄 <strong>Learning loop active:</strong> Visual style showcases average 34% engagement vs 15% on discount codes. Recommendation engine will prioritize high-contrast product images.
+        </p>`;
+      } else {
+        slot1 = 'Product Tips & Value';
+        slot2 = 'Client Testimonials';
+        slot3 = 'Feature Showcase';
+        feedback = `<p style="font-size: 0.85rem; line-height: 1.4; color: var(--text-secondary);">
+          🔄 <strong>Learning loop active:</strong> Educational product guides average 22% engagement. Boosting ${industry} insights constructor.
+        </p>`;
+      }
+
+      const slotsHtml = `
+        <div style="display: flex; justify-content: space-between; padding: 0.8rem; background: var(--bg-primary); border: 1px solid var(--border-glass); border-radius: var(--radius-sm);">
+          <div><strong>Monday @ 9:00 AM</strong> - ${slot1}</div>
+          <span class="badge badge-purple">Education</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 0.8rem; background: var(--bg-primary); border: 1px solid var(--border-glass); border-radius: var(--radius-sm);">
+          <div><strong>Wednesday @ 4:00 PM</strong> - ${slot2}</div>
+          <span class="badge badge-cyan">Testimonials</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 0.8rem; background: var(--bg-primary); border: 1px solid var(--border-glass); border-radius: var(--radius-sm);">
+          <div><strong>Friday @ 11:00 AM</strong> - ${slot3}</div>
+          <span class="badge badge-orange">Promotion</span>
+        </div>
+      `;
+      document.getElementById('strategySlotsContainer').innerHTML = slotsHtml;
+      document.getElementById('learningLoopContainer').innerHTML = feedback;
+    }
+
+    function updateCatalogPlaceholders() {
+      const bizName = appState.businessProfile.businessName || 'My Business';
+      const industry = (appState.businessProfile.industry || 'Business').toLowerCase();
+      
+      const isBakery = industry.includes('bakery') || industry.includes('cake') || industry.includes('food') || bizName.toLowerCase().includes('baker') || bizName.toLowerCase().includes('cake');
+      const isFashion = industry.includes('cloth') || industry.includes('shop') || industry.includes('boutique') || industry.includes('fashion') || industry.includes('wear') || bizName.toLowerCase().includes('cloth') || bizName.toLowerCase().includes('boutique') || bizName.toLowerCase().includes('wear') || bizName.toLowerCase().includes('prince');
+      
+      const select = document.getElementById('newProdCat');
+      const nameInput = document.getElementById('newProdName');
+      const descInput = document.getElementById('newProdDesc');
+      
+      if (!select || !nameInput || !descInput) return;
+      
+      select.innerHTML = '';
+      if (isBakery) {
+        select.innerHTML = `
+          <option>Cakes</option>
+          <option>Cookies</option>
+          <option>Savories</option>
+        `;
+        nameInput.placeholder = 'e.g. Red Velvet Cake';
+        descInput.placeholder = 'e.g. Fluffy cocoa sponge layered with vanilla cream cheese frosting.';
+      } else if (isFashion) {
+        select.innerHTML = `
+          <option>Apparel</option>
+          <option>Footwear</option>
+          <option>Accessories</option>
+        `;
+        nameInput.placeholder = 'e.g. Designer Silk Saree';
+        descInput.placeholder = 'e.g. Pure handwoven Banarasi silk saree with gold zari border.';
+      } else {
+        select.innerHTML = `
+          <option>Products</option>
+          <option>Services</option>
+          <option>Consulting</option>
+        `;
+        nameInput.placeholder = 'e.g. Standard Service Package';
+        descInput.placeholder = 'e.g. Comprehensive custom analysis and setup optimization.';
+      }
+    }
+
     // Save profile
     function saveProfile() {
-      localStorage.setItem('social_business_profile', JSON.stringify(appState.businessProfile));
+      localStorage.setItem(getStorageKey('social_business_profile'), JSON.stringify(appState.businessProfile));
       const toast = document.getElementById('saveToast');
       toast.style.display = 'block';
       setTimeout(() => toast.style.display = 'none', 3000);
@@ -1287,7 +1556,7 @@
       
       const newP = { id: Date.now(), name, category, description };
       appState.products.push(newP);
-      localStorage.setItem('social_business_products', JSON.stringify(appState.products));
+      localStorage.setItem(getStorageKey('social_business_products'), JSON.stringify(appState.products));
       
       renderProducts();
       
@@ -1297,7 +1566,7 @@
 
     function deleteProduct(id) {
       appState.products = appState.products.filter(p => p.id !== id);
-      localStorage.setItem('social_business_products', JSON.stringify(appState.products));
+      localStorage.setItem(getStorageKey('social_business_products'), JSON.stringify(appState.products));
       renderProducts();
     }
 
@@ -1335,7 +1604,7 @@
         return;
       }
       err.style.display = 'none';
-      localStorage.setItem('social_strategy_pillars', JSON.stringify(appState.pillars));
+      localStorage.setItem(getStorageKey('social_strategy_pillars'), JSON.stringify(appState.pillars));
       alert('Marketing Strategy Config saved to database local registers!');
     }
 
@@ -1353,18 +1622,38 @@
           (prompt.toLowerCase().includes('diwali') && (p.name.includes('Chocolate') || p.name.includes('Cookie')))
         );
 
+        const bizName = appState.businessProfile.businessName || 'My Business';
+        const industry = (appState.businessProfile.industry || 'Business').toLowerCase();
+        const loc = appState.businessProfile.location || 'our store';
+        const audience = appState.businessProfile.targetAudience || 'Customers';
+
         const context = matched.length > 0 
           ? matched.map(p => `[RAG Hit: ${p.name} - ${p.description}]`).join('\n')
-          : '[General Context Memory: Standard high-quality family bakery catering located in Chennai]';
+          : `[General Context Memory: High-quality ${industry} brand ${bizName} catering to ${audience} in ${loc}]`;
 
         document.getElementById('ragItems').innerText = context;
 
-        const isChocolate = prompt.toLowerCase().includes('chocolate') || prompt.toLowerCase().includes('diwali');
-        const bizName = appState.businessProfile.businessName;
-        const loc = appState.businessProfile.location;
+        let captionText, hashtagText;
+        if (industry.includes('bakery') || industry.includes('cake') || industry.includes('food') || bizName.toLowerCase().includes('baker') || bizName.toLowerCase().includes('cake')) {
+          const isChocolate = prompt.toLowerCase().includes('chocolate') || prompt.toLowerCase().includes('diwali');
+          captionText = `✨ Celebrate ${prompt} with the finest treats from ${bizName}! 🧁\n\nFreshly crafted with love and premium ingredients. ${isChocolate ? 'Our delicious Chocolate Fudge Cake and Butter Chocolate Chip Cookies are waiting to make your day special!' : 'Experience our wide range of handcrafted cakes, fresh cookies, and savories.'}\n\nAvailable today at our main store in ${loc}. Contact us to place your custom order! 📞🎉`;
+          hashtagText = `#${prompt.replace(/\s+/g, '')} #${bizName.replace(/\s+/g, '')} #FreshlyBaked #BakingLove #${loc}Foodie #SupportLocal`;
+        } else if (industry.includes('cloth') || industry.includes('shop') || industry.includes('boutique') || industry.includes('fashion') || industry.includes('wear') || bizName.toLowerCase().includes('cloth') || bizName.toLowerCase().includes('boutique') || bizName.toLowerCase().includes('wear') || bizName.toLowerCase().includes('prince')) {
+          captionText = `✨ Elevate your style this ${prompt} with exclusive collections from ${bizName}! 👗👔\n\nCrafted with premium fabrics, perfect fits, and modern trends. Upgrade your wardrobe with our latest wear designed for every celebration!\n\nVisit us today at our boutique in ${loc} to discover your perfect look. 🛍️✨`;
+          hashtagText = `#${prompt.replace(/\s+/g, '')} #${bizName.replace(/\s+/g, '')} #FashionStyle #WardrobeGoals #BoutiqueShopping #${loc}Fashion`;
+        } else {
+          captionText = `✨ Special celebration for ${prompt} powered by ${bizName}! 🌟\n\nProviding premium ${industry} solutions tailored to your needs. Dedicated to quality, durability, and customer satisfaction.\n\nConnect with us in ${loc} to find out more and explore our services! 📞💼`;
+          hashtagText = `#${prompt.replace(/\s+/g, '')} #${bizName.replace(/\s+/g, '')} #PremiumQuality #BusinessSolutions #CustomerFirst`;
+        }
 
-        document.getElementById('outputCaption').value = `✨ Celebrate ${prompt} with the finest treats from ${bizName}! 🧁\n\nFreshly crafted with love and premium ingredients. ${isChocolate ? 'Our delicious Chocolate Fudge Cake and Butter Chocolate Chip Cookies are waiting to make your day special!' : 'Experience our wide range of handcrafted cakes and savories.'}\n\nAvailable today at our main store in ${loc}. Contact us to place your custom order! 📞🎉`;
-        document.getElementById('outputHashtags').value = `#${prompt.replace(/\s+/g, '')} #${bizName.replace(/\s+/g, '')} #FreshlyBaked #Handcrafted #${loc}Foodie #SupportLocal`;
+        // If matching products were found in RAG lookup, append them nicely
+        if (matched.length > 0) {
+          const productList = matched.map(p => `• ${p.name}: ${p.description}`).join('\n');
+          captionText += `\n\nFeatured Arrivals:\n${productList}`;
+        }
+
+        document.getElementById('outputCaption').value = captionText;
+        document.getElementById('outputHashtags').value = hashtagText;
 
         document.getElementById('cardTitleInput').value = prompt.toUpperCase();
         updateCardText();
@@ -1515,11 +1804,45 @@
       localStorage.setItem('social_jwt_token', mockToken);
       localStorage.setItem('social_jwt_user', JSON.stringify(newUser));
 
-      // Automatically set business profile details
-      appState.businessProfile.businessName = business;
-      localStorage.setItem('social_business_profile', JSON.stringify(appState.businessProfile));
+      // Scope custom business profile details for this new registration
+      const initialProfile = {
+        businessName: business,
+        industry: '',
+        location: '',
+        targetAudience: '',
+        primaryColor: '#2563eb',
+        secondaryColor: '#4f46e5',
+        backgroundColor: '#f8fafc'
+      };
+      localStorage.setItem(`social_business_profile_${user}`, JSON.stringify(initialProfile));
+      localStorage.setItem(`social_business_products_${user}`, JSON.stringify([]));
+      localStorage.setItem(`social_strategy_pillars_${user}`, JSON.stringify({ promotion: 40, education: 30, testimonials: 20, offers: 10 }));
+
+      appState.businessProfile = initialProfile;
+      appState.products = [];
+      appState.pillars = { promotion: 40, education: 30, testimonials: 20, offers: 10 };
+
+      // Reset DOM profile values
       document.getElementById('bizName').value = business;
+      document.getElementById('bizIndustry').value = '';
+      document.getElementById('bizLocation').value = '';
+      document.getElementById('bizAudience').value = '';
+      document.getElementById('colorPrimary').value = '#2563eb';
+      document.getElementById('colorSecondary').value = '#4f46e5';
+      document.getElementById('colorBg').value = '#f8fafc';
+
+      document.getElementById('inpPromo').value = 40;
+      document.getElementById('inpEdu').value = 30;
+      document.getElementById('inpTest').value = 20;
+      document.getElementById('inpOffer').value = 10;
+
+      renderProducts();
+      updatePillars();
       updateHeaderDetails();
+      updateCatalogPlaceholders();
+
+      // Reset Canvas Subtitle
+      document.getElementById('cardSubtitle').textContent = business.toUpperCase();
 
       appState.token = mockToken;
       document.getElementById('authText').innerText = `${name} (Admin)`;
@@ -1573,11 +1896,64 @@
       document.getElementById('authText').innerText = `${activeUser.name} (Admin)`;
       document.getElementById('authBtn').innerText = 'Sign Out';
 
-      // Load correct profile
-      appState.businessProfile.businessName = activeUser.businessName;
-      localStorage.setItem('social_business_profile', JSON.stringify(appState.businessProfile));
-      document.getElementById('bizName').value = activeUser.businessName;
+      // Load user-scoped states from local storage
+      const localProfile = localStorage.getItem(`social_business_profile_${activeUser.username}`);
+      if (localProfile) {
+        appState.businessProfile = JSON.parse(localProfile);
+      } else {
+        appState.businessProfile = {
+          businessName: activeUser.businessName,
+          industry: '',
+          location: '',
+          targetAudience: '',
+          primaryColor: '#2563eb',
+          secondaryColor: '#4f46e5',
+          backgroundColor: '#f8fafc'
+        };
+      }
+
+      const localProds = localStorage.getItem(`social_business_products_${activeUser.username}`);
+      if (localProds) {
+        appState.products = JSON.parse(localProds);
+      } else {
+        if (activeUser.username === 'sugitha') {
+          appState.products = [
+            { id: 1, name: 'Chocolate Fudge Cake', category: 'Cakes', description: 'Rich double chocolate sponge layered with Belgian dark chocolate frosting.' },
+            { id: 2, name: 'Butter Chocolate Chip Cookies', category: 'Cookies', description: 'Chewy butter core loaded with premium semisweet chocolate chips.' }
+          ];
+        } else {
+          appState.products = [];
+        }
+      }
+
+      const localPills = localStorage.getItem(`social_strategy_pillars_${activeUser.username}`);
+      if (localPills) {
+        appState.pillars = JSON.parse(localPills);
+      } else {
+        appState.pillars = { promotion: 40, education: 30, testimonials: 20, offers: 10 };
+      }
+
+      // Populate DOM elements
+      document.getElementById('bizName').value = appState.businessProfile.businessName || '';
+      document.getElementById('bizIndustry').value = appState.businessProfile.industry || '';
+      document.getElementById('bizLocation').value = appState.businessProfile.location || '';
+      document.getElementById('bizAudience').value = appState.businessProfile.targetAudience || '';
+      document.getElementById('colorPrimary').value = appState.businessProfile.primaryColor || '#2563eb';
+      document.getElementById('colorSecondary').value = appState.businessProfile.secondaryColor || '#4f46e5';
+      document.getElementById('colorBg').value = appState.businessProfile.backgroundColor || '#f8fafc';
+
+      document.getElementById('inpPromo').value = appState.pillars.promotion;
+      document.getElementById('inpEdu').value = appState.pillars.education;
+      document.getElementById('inpTest').value = appState.pillars.testimonials;
+      document.getElementById('inpOffer').value = appState.pillars.offers;
+
+      renderProducts();
+      updatePillars();
       updateHeaderDetails();
+      updateCatalogPlaceholders();
+
+      // Reset Canvas Subtitle
+      document.getElementById('cardSubtitle').textContent = appState.businessProfile.businessName.toUpperCase();
 
       // Clear inputs
       document.getElementById('loginUser').value = '';
